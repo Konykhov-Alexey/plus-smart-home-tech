@@ -6,6 +6,7 @@ import ru.yandex.practicum.model.hubEvent.*;
 import ru.yandex.practicum.service.KafkaEventProducer;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 @Service
 public class ScenarioAddedEventHandler extends BaseHubEventHandler<ScenarioAddedEventAvro> {
@@ -23,11 +24,13 @@ public class ScenarioAddedEventHandler extends BaseHubEventHandler<ScenarioAdded
     protected ScenarioAddedEventAvro mapToAvro(HubEvent hubEvent) {
         ScenarioAddedEvent event = (ScenarioAddedEvent) hubEvent;
 
-        List<DeviceActionAvro> deviceActionsAvro = event.getActions().stream()
+        List<DeviceActionAvro> deviceActionsAvro = Stream.ofNullable(event.getActions())
+                .flatMap(List::stream)
                 .map(this::mapToAvro)
                 .toList();
 
-        List<ScenarioConditionAvro> scenarioConditionsAvro = event.getConditions().stream()
+        List<ScenarioConditionAvro> scenarioConditionsAvro = Stream.ofNullable(event.getConditions())
+                .flatMap(List::stream)
                 .map(this::mapToAvro)
                 .toList();
 
