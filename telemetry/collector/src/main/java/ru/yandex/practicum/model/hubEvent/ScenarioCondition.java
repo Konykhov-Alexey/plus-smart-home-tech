@@ -15,5 +15,5 @@ public class ScenarioCondition {
 
     private ConditionOperation operation;
 
-    private int value;
+    private Object value;
 }

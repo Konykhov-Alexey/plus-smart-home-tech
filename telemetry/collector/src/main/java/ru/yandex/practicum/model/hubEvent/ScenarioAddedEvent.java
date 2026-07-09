@@ -1,5 +1,6 @@
 package ru.yandex.practicum.model.hubEvent;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
@@ -15,6 +16,7 @@ public class ScenarioAddedEvent extends HubEvent {
     @NotBlank
     private String name;
 
+    @Valid
     private List<ScenarioCondition> conditions;
 
     private List<DeviceAction> actions;
