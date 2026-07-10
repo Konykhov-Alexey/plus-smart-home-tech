@@ -1,4 +1,4 @@
-package ru.yandex.practicum.kafka.serializer.serializer;
+package ru.yandex.practicum.kafka.serializer;
 
 import org.apache.avro.Schema;
 import org.apache.avro.io.BinaryEncoder;
